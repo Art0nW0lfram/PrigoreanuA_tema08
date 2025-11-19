@@ -1,0 +1,15 @@
+1. Diferențele dintre iluminarea din lumea reală și modelul OpenGL: În lumea reală, lumina se bazează pe fizică cuantică și interacțiunea fotonilor, 
+fiind un proces extrem de complex. Modelul de iluminare OpenGL (Lighting Model) este o aproximare matematică simplificată a acestor legi fizice. 
+De exemplu, în timp ce în realitate lumina se reflectă infinit între obiecte (radiosity), OpenGL calculează iluminarea direct de la sursă la vertex, 
+folosind formule (precum modelul Phong sau Lambert) pentru a determina culoarea pixelilor.
+
+2. Numărul de surse de lumină suportate: O configurație standard OpenGL permite utilizarea a maximum 8 surse de lumină simultan într-o scenă. 
+Acestea sunt identificate prin constantele de la GL_LIGHT0 până la GL_LIGHT7.
+
+3. Iluminarea de material (Emissive): Aceasta este o proprietate a materialului care face ca obiectul să pară că emite lumină proprie (că strălucește), 
+similar unui efect de "glow" sau "halou". Se definește folosind parametrul GL_EMISSION. Este important de menționat că, în modelul standard OpenGL, 
+această lumină nu iluminează obiectele din jur, ci doar schimbă culoarea obiectului care o emite.
+
+4. Efectul unei surse de lumină secundare: Contribuția surselor de lumină în OpenGL este cumulativă (aditivă). 
+Activarea unei surse secundare va ilumina zonele obiectului care erau în umbră față de prima sursă și va crea noi puncte de strălucire speculară (highlights) din direcția noii surse. 
+Rezultatul final pe suprafața obiectului este suma intensităților tuturor luminilor active.
